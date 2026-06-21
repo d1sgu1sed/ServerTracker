@@ -1,0 +1,22 @@
+services:
+  nginx-test:
+    image: nginx:alpine
+    container_name: st-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx-html:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  redis-test:
+    image: redis:alpine
+    container_name: st-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  busybox-logger:
+    image: busybox
+    container_name: st-logger
+    command: sh -c 'i=0; while true; do echo "[$(date)] Log line $$i - status=ok"; i=$$((i+1)); sleep 3; done'
+    restart: unless-stopped
