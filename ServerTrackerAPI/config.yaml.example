@@ -1,0 +1,28 @@
+server_name: "my-server"
+agent_port: 8765
+secret_key: "CHANGE_ME_TO_RANDOM_256_BIT_KEY"
+allowed_ips: []
+
+log_level: "info"
+
+tls:
+  cert: /etc/servertracker/cert.pem
+  key: /etc/servertracker/key.pem
+
+notifications:
+  enabled: true
+  cpu_threshold: 85
+  ram_threshold: 90
+  disk_threshold: 80
+
+metrics:
+  ws_interval_sec: 5
+
+exec:
+  whitelist_commands:
+    - "df"
+    - "free"
+    - "uptime"
+    - "docker ps"
+    - "systemctl status *"
+    - "journalctl -u * --no-pager -n *"
